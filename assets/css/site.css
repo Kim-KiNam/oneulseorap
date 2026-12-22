@@ -1,0 +1,165 @@
+/* ==========================================================================
+   site.css — 홈페이지 스타일
+   1) 기존 제안 홈페이지(마감폴드 시안)의 스타일을 그대로 옮긴 부분
+   2) 독립형 사이트용 추가 규칙 (모의 안내 띠, 스크린샷 브랜드 표시 등)
+   색·간격을 바꿀 때는 1)을, 새 요소는 2)를 보세요.
+   ========================================================================== */
+
+/* ---------- 1) 기존 홈페이지 스타일 (원본 그대로) ---------- */
+*{box-sizing:border-box}
+body{margin:0;color:#18332e;font:16px/1.65 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,.btn{cursor:pointer;color:white;background:#086658;border:0;padding:14px 23px;font:inherit;font-weight:bold;letter-spacing:inherit;border-radius:9px}
+button:hover,.btn:hover{background:#074a40}
+.alt{color:#095c4e;background:#e8f5ef}
+.alt:hover{background:#d6eee6}
+button:disabled{opacity:.45;cursor:default}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+small,p{color:#49605b}
+small{font-size:14px}
+.wrap,section,nav,footer{width:min(1140px,89%);margin:auto}
+nav,.row,nav>a,.receipt div,.adjust,.priceRow{display:flex;align-items:center}
+nav{height:86px;gap:38px;font-weight:600}
+nav>a:first-child{font-size:26px;font-weight:900;gap:9px;margin-right:auto}
+nav>a img{width:37px}
+nav button{padding:9px 16px;font-size:15px}
+nav small{font-size:12px;font-weight:500;letter-spacing:0;margin-left:4px}
+header{background:#fff4cf;overflow:hidden}
+.wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:62px 0 66px;gap:20px}
+.intro{z-index:1}
+.intro>strong,.eyebrow{color:#106858;font-size:15px}
+h1{font-size:clamp(38px,4.45vw,65px);line-height:1.23;font-weight:900;letter-spacing:-.04em;margin:17px 0 22px}
+em{font-style:normal;color:#086658}
+p{font-size:17px;line-height:1.8}
+.row{gap:23px;flex-wrap:wrap}
+.intro .row{margin:31px 0 16px}
+.row a{font-weight:700}
+.row a:not(.btn){border-bottom:1px solid}
+.scene{height:463px;position:relative;display:grid;place-items:center;isolation:isolate}
+.pad{position:absolute;width:365px;height:420px;background:#62bdab;border-radius:18px;transform:rotate(-10deg) translate(-20px,4px);box-shadow:-5px 6px #25846f,-8px 15px 20px #74512b22;z-index:-2}
+.pad:before{content:"";position:absolute;inset:0 auto 0 26px;border-left:2px solid #348e7c}
+.receipt{width:334px;background:#fffef9;padding:29px 30px 25px;transform:rotate(3deg) translateX(14px);box-shadow:6px 15px 28px #54412b25;position:relative;color:#24352e}
+.receipt:after{content:"";position:absolute;inset:99.7% 0 auto;height:9px;background:linear-gradient(135deg,#fffef9 50%,transparent 51%) 0 0/14px 10px,linear-gradient(-135deg,#fffef9 50%,transparent 51%) 0 0/14px 10px}
+.tape{position:absolute;width:108px;height:29px;background:#f1b47cd9;top:-12px;left:34%;transform:rotate(-6deg)}
+.receipt div{justify-content:space-between;margin-top:10px}
+.receipt b,.receipt output,.receipt strong{font-variant-numeric:tabular-nums}
+.receipt h3{text-align:center;font-size:20px;margin:7px 0 4px}
+.receipt small{display:block;text-align:center;font-size:13px}
+.receipt hr{border:0;border-top:1.5px dashed #b8c4bc;margin:17px 0}
+.receipt .adjust{gap:12px;margin:0}
+.adjust button{font:22px/1 Arial;width:34px;height:34px;border-radius:50%;padding:0}
+.receipt .sum{color:#075e50;font-weight:bold}
+.sum output{font-size:25px;background:linear-gradient(transparent 64%,#ffdf86 64%)}
+.receipt .tip{margin-top:12px;color:#52615a;font-size:12px}
+.pencil{position:absolute;width:18px;height:265px;left:calc(50% + 211px);top:145px;transform:rotate(14deg);background:linear-gradient(90deg,#e2702c 24%,#ff9c42 24% 75%,#fdbe6d 75%);border-radius:6px 6px 0 0;box-shadow:5px 6px 5px #76563329}
+.pencil:after{content:"";position:absolute;top:100%;width:100%;height:34px;background:linear-gradient(#ebc897 70%,#263935 70%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pencil:before{content:"";position:absolute;width:100%;height:43px;background:linear-gradient(#e9847c 47%,#c1c8bf 47% 58%,#909f98 58% 64%,#c1c8bf 64% 91%,#909f98 91%);border-radius:6px 6px 0 0}
+section{padding:78px 0}
+h2{font-size:clamp(27px,3vw,40px);line-height:1.35;letter-spacing:-.04em;margin:10px 0 18px}
+.productDemo{display:grid;grid-template-columns:36% 60%;gap:4%;align-items:center}
+.productDemo button{background:none;padding:0}
+.productDemo img{width:100%;display:block;border:1px solid #dce4df;border-radius:9px}
+.productDemo h3{margin-top:22px}
+.productDemo p{font-size:15px}
+.light{background:#eef8f4}
+.pricing{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center}
+.priceRow{gap:20px;border-bottom:1px solid #b6d4ca;padding:21px 0}
+.priceRow b{font-size:22px;margin-left:auto}
+.priceRow span{font-size:19px;font-weight:bold}
+.priceRow button{padding:10px 18px}
+.pricing small{display:block;margin-top:16px}
+.faq{max-width:850px}
+details{border-bottom:1px solid #ddd;padding:19px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:14px;font-size:16px}
+footer{border-top:1px solid #ddd;padding:27px 0}
+.demo{font-size:12px;color:#4c625b;text-align:center;padding:7px 0;background:#f2f7f4}
+dialog{width:min(94%,480px);border:0;border-radius:16px;color:inherit;padding:28px}
+dialog h2{font-size:26px}
+dialog::backdrop{background:#092327a8}
+dialog p{margin:12px 0}
+input,code{display:block;background:#f4f8f7;padding:13px;border:1px solid #6d9187;border-radius:6px;margin:14px 0;width:100%;font-size:16px}
+#close{float:right;background:none;color:#295a53;width:44px;height:44px;margin:-10px -10px 0 0;padding:0}
+nav a,nav button{white-space:nowrap}
+@media(max-width:390px){nav:has([data-brand="name"]) {gap:8px;width:94%}nav>a:first-child [data-brand="name"]{font-size:20px}}
+#note{color:#0b685d;min-height:22px}
+@media(max-width:1050px) {
+  .scene{transform:scale(.84)}
+  nav small{display:none}
+  .wrap{padding:25px 0}
+  .priceRow{gap:10px}
+}
+@media(max-width:820px) {
+  .wrap,.pricing,.productDemo{grid-template-columns:1fr;gap:20px}
+  .intro{text-align:center}
+  .intro .row{justify-content:center}
+  .wrap{padding:54px 0 25px}
+  nav{height:73px;gap:18px;font-size:14px}
+  .scene{height:430px}
+  section{padding:50px 0}
+  nav a[href="#faq"]{display:none}
+  .productDemo button{margin-top:15px}
+}
+@media(max-width:550px) {
+  nav a[href="#how"]{display:none}
+  nav{gap:12px}
+  nav>a:first-child{font-size:22px}
+  nav>a img{width:31px}
+  nav button{padding:7px 12px;font-size:13px}
+  .wrap{padding-top:36px;gap:8px}
+  .scene{transform:none;height:403px}
+  .pad{width:76%;height:83%}
+  .receipt{width:min(86%,317px);padding:20px;font-size:14px;transform:rotate(2deg) translateX(5px)}
+  .pencil{display:none}
+  .receipt hr{margin:12px 0}
+  .sum output{font-size:20px}
+  h1{font-size:clamp(30px,8.45vw,41px)}
+  .intro p{font-size:15px}
+  .row{gap:14px;font-size:14px}
+  .btn{padding:12px 15px}
+  .priceRow b,.priceRow span{font-size:16px}
+  .priceRow button{padding:8px 12px;font-size:14px}
+  .pricing p{font-size:16px}
+  .adjust button{height:36px;width:36px}
+  nav>a:first-child{gap:5px}
+  .receipt .adjust{gap:6px}
+  .demo{font-size:11px}
+}
+nav>a:first-child{letter-spacing:-.055em}
+nav svg{flex:none}
+@media(max-width:650px) {
+  nav svg{width:30px;height:30px}
+}
+
+/* ---------- 2) 독립형 사이트 추가 규칙 ---------- */
+
+/* 원본은 브라우저 기본 흰 배경에 의존 — 단독 사이트에서는 명시 */
+html, body { background: #fff }
+
+/* brand.js가 적용되기 전에는 기본 문구가 잠깐 보이지 않도록 숨김 (JS가 꺼져 있으면 index.html의 noscript가 다시 보이게 함) */
+html:not(.brand-ready) [data-brand],
+html:not(.brand-ready) [data-brand-logo] { visibility: hidden }
+
+/* 맨 위 모의 동작 안내 띠 (.demo 기본 스타일은 위 1)에 있음) */
+.demo { line-height: 1.5; padding: 7px 5% }
+.demo b { color: #18332e }
+
+/* 모의 동작 표시 꼬리표 */
+.mock-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #8a4b12; background: #fde9cf; border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; letter-spacing: 0 }
+
+/* 제품 화면 스크린샷 + 현재 브랜드 표시
+   스크린샷(1264×781) 왼쪽 위 앱 로고 자리를 brand.js 값으로 덮습니다. */
+.productDemo .shot-btn { display: block; width: 100%; text-align: left }
+.shot { position: relative; display: block; container-type: inline-size }
+.shot img { width: 100%; height: auto; display: block }
+/* 원본 앱 아이콘 자리: x28–70, y15–57 (px, 1264×781 기준) */
+.shot-logo { position: absolute; left: 2.21%; top: 1.92%; width: 3.33%; height: 5.38%; background: #fff; display: flex; align-items: center; justify-content: center }
+.shot-logo svg { width: 88%; height: 88% }
+.shot-name { position: absolute; left: 5.7%; top: 2.05%; width: 16.5%; height: 3.1%; background: #fff; display: flex; align-items: center; gap: .65cqw; white-space: nowrap; overflow: hidden; line-height: 1; color: #18332e; letter-spacing: -.03em }
+.shot-name b { font-size: 1.55cqw; font-weight: 800 }
+.shot .shot-name small { display: inline; font-size: .92cqw; color: #5d6f6a; margin: 0; text-align: left }
+dialog .shot img { border: 1px solid #dce4df; border-radius: 9px }
+
+/* 대화상자 하단 모의 안내 */
+.dlg-mock { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #c9d6d1; line-height: 1.55 }

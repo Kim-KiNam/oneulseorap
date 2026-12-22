@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 제목·설명·favicon은 brand.js 값으로 자동 교체됩니다 -->
+<title>오늘서랍 — 우리 매장의 오늘을 담다.</title>
+<meta name="description" content="마사지 매장 전용 장부. 손님별 매출과 관리사 타임비, 월 마감을 Windows PC 한 대에서 관리하세요.">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<noscript><style>[data-brand],[data-brand-logo]{visibility:visible!important}</style></noscript>
+<script src="brand.js"></script>
+</head>
+<body>
+
+<!-- 모의 동작 안내 (실제 서비스 오픈 전까지 유지) -->
+<p class="demo" role="note"><b>모의 홈페이지</b>　·　요금·결제·이용권 키 발급·설치·인증은 기존 정책 제안을 바탕으로 한 <b>예시 동작</b>입니다. 실제 결제·발급·다운로드·데이터 전송은 일어나지 않습니다.</p>
+
+<nav>
+  <a href="#"><i data-brand-logo></i><span data-brand="name">오늘서랍</span><small data-brand="desc">우리 매장의 오늘을 담다.</small></a>
+  <a href="#how">사용 방법</a>
+  <a href="#price">이용 요금</a>
+  <a href="#faq">자주 묻는 질문</a>
+  <button class="alt" type="button" data-show="5">이용권 예시</button>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="intro">
+      <strong>마사지 매장 전용 장부</strong>
+      <h1>오늘 매출과 지출,<br><em>한눈에 볼까요?</em></h1>
+      <p>손님별 결제 금액과 코스만 입력하세요.<br><span data-brand="name" data-josa="이/가">오늘서랍이</span> 관리사별 타임비를 계산하고<br>오늘 매장에 남은 금액을 보여드려요.</p>
+      <div class="row"><a class="btn" href="#how">사용 방법 보기　→</a><a href="#price">요금 예시 보기</a></div>
+      <small>30일 14,900원부터　·　Windows PC 한 대</small>
+    </div>
+
+    <!-- 영수증 계산 (값은 assets/js/main.js의 RECEIPT에서 조정) -->
+    <div class="scene">
+      <div class="pad"></div>
+      <div class="pencil"></div>
+      <div class="receipt">
+        <span class="tape"></span>
+        <h3>오늘의 정산</h3>
+        <small>예시 매장　/　60분 코스</small>
+        <hr>
+        <div><b>손님 수</b><div class="adjust"><button id="minus" type="button" aria-label="손님 한 명 빼기" data-adjust="-1">−</button><strong id="count">8명</strong><button id="plus" type="button" aria-label="손님 한 명 추가" data-adjust="1">+</button></div></div>
+        <div>매출<b id="sales"></b></div>
+        <div>타임비<b id="fee"></b></div>
+        <div>일일 지출<b id="expense"></b></div>
+        <hr>
+        <div class="sum">남은 금액<output id="net" aria-live="polite"></output></div>
+        <small class="tip" id="tip">1인 매출 60,000원 · 타임비 5,000원<br>월세 등 월 고정비 차감 전입니다.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how" class="productDemo">
+  <div>
+    <strong class="eyebrow"><span data-brand="name">오늘서랍</span> 사용 방법</strong>
+    <h2>손님 한 분이 오시면<br>한 줄씩 적으세요.</h2>
+    <h3>결제할 때</h3>
+    <p>관리사 아래에서 ‘손님 추가’를 누르세요. 현금과 카드를 나눠 받아도 합계가 바로 나옵니다.</p>
+    <h3>타임비를 지급할 때</h3>
+    <p>지급일과 금액을 기록하고 관리사별로 아직 지급하지 않은 금액을 확인하세요.</p>
+    <h3>월말에</h3>
+    <p>월세와 관리비를 반영한 뒤 동업자와 나눌 금액을 확인하고 그달 장부를 마감하세요.</p>
+  </div>
+  <div>
+    <button class="shot-btn" type="button" data-show="6" aria-label="일일 입력 화면 확대"><span class="shot" data-shot></span></button>
+    <small><span data-brand="name">오늘서랍</span> <span data-brand="version">0.1.5</span> · 가상 장부　/　눌러서 크게 보기 ↗</small>
+  </div>
+</section>
+
+<div class="light">
+  <section id="price" class="pricing">
+    <div>
+      <strong class="eyebrow">이용 요금</strong>
+      <h2>30일부터,<br>필요한 기간만큼.</h2>
+      <p>이용 기간을 선택해 등록 과정을 체험해 보세요.<br>현재는 구매할 수 없습니다.</p>
+      <small>매장 PC 1대 기준 · 부가세 포함 · 제안 가격(예시)</small>
+      <button style="margin-top:18px" class="alt" type="button" data-show="2">설치 과정 미리보기</button>
+    </div>
+    <div>
+      <div id="plans"></div>
+      <small>첫 등록일부터 시작합니다. 만료 전에 연장하면 남은 기간에 더해집니다.<br>표시된 요금과 결제·발급 과정은 정책 제안을 바탕으로 한 모의 동작입니다.</small>
+    </div>
+  </section>
+</div>
+
+<section id="faq" class="faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>장부는 어디에 저장되나요?</summary><p>장부는 매장 PC에 저장됩니다. 자동으로 다른 PC에 동기화되지 않습니다. 설정 → 데이터에서 별도 백업을 보관하세요.</p></details>
+  <details><summary>인터넷이 끊기면 어떻게 되나요?</summary><p>첫 등록과 연장 확인은 인터넷이 필요합니다. 이후 마지막 인증에서 최대 7일간 이용권 만료일 범위 안에서 입력할 수 있습니다.</p></details>
+  <details><summary>만료되면 기존 매출 기록이 사라지나요?</summary><p>기존 계정으로 로그인해 권한에 따라 조회할 수 있고 대표 관리자는 백업할 수 있습니다. 입력과 수정은 연장 후 가능해요.</p></details>
+  <details><summary>이용권 키와 복구 코드는 어떻게 다른가요?</summary><p>이용권 키는 PC에서 <span data-brand="name" data-josa="을/를">오늘서랍을</span> 활성화할 때, 복구 코드는 대표 비밀번호를 잊었을 때 씁니다. 복구 코드는 다른 사람과 공유하지 마세요.</p></details>
+</section>
+
+<footer><span data-brand="name">오늘서랍</span>　<small><span data-brand="desc">우리 매장의 오늘을 담다.</span>　·　모의 홈페이지(정책 제안 기반 예시)</small></footer>
+
+<!-- 이용권·설치 데모 대화상자 (내용은 assets/js/main.js의 STEPS) -->
+<dialog id="dlg" aria-labelledby="step">
+  <button id="close" type="button" aria-label="닫기">✕</button>
+  <small id="step"></small>
+  <div id="body"></div>
+  <div role="status" id="note"></div>
+  <small class="dlg-mock">모의 동작입니다. 실제 결제·이용권 발급·설치·인증은 일어나지 않으며, 입력한 내용은 어디에도 저장·전송되지 않습니다.</small>
+</dialog>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
